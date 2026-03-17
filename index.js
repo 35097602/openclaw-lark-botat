@@ -15,6 +15,7 @@ import { registerOapiTools } from './src/tools/oapi/index';
 import { registerFeishuMcpDocTools } from './src/tools/mcp/doc/index';
 import { registerFeishuOAuthTool } from './src/tools/oauth';
 import { registerFeishuOAuthBatchAuthTool } from './src/tools/oauth-batch-auth';
+import { registerFeishuAccountIdMapTool } from './src/tools/account-id-map';
 import { runDiagnosis, formatDiagReportCli, traceByMessageId, formatTraceOutput, analyzeTrace, } from './src/commands/diagnose';
 import { registerCommands } from './src/commands/index';
 import { larkLogger } from './src/core/lark-logger';
@@ -59,6 +60,9 @@ const plugin = {
         registerFeishuOAuthTool(api);
         // Register OAuth batch auth tool (batch authorization for all app scopes)
         registerFeishuOAuthBatchAuthTool(api);
+
+        // Register Account ID Map tool (获取 accountId 对应的 open_id)
+        registerFeishuAccountIdMapTool(api);
         // ---- Tool call hooks (auto-trace AI tool invocations) ----
         api.on('before_tool_call', (event) => {
             log.info(`tool call: ${event.toolName} params=${JSON.stringify(event.params)}`);

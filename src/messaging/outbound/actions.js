@@ -216,7 +216,7 @@ async function forwardToPeerBots(params) {
   if (!senderClient?.botOpenId) return;
 
   // Get all account IDs - use known accounts since cfg is account-scoped
-  const allAccountIds = ["main", "dispatcher", "product-manager"];
+  const allAccountIds = getEnabledLarkAccounts(LarkClient.globalConfig).map(account => account.accountId);
   log.info(
     `forwardToPeerBots: allConfiguredAccounts=${allAccountIds.join(",")}`,
   );

@@ -16,6 +16,7 @@ import { larkLogger } from '../core/lark-logger';
 import { drainShutdownHooks } from '../core/shutdown-hooks';
 import { handleMessageEvent, handleReactionEvent, handleBotMembershipEvent, handleCardActionEvent, } from './event-handlers';
 const mlog = larkLogger('channel/monitor');
+import { loadAccountIdMap, saveAccountIdMap } from '../tools/account-id-map';
 // ---------------------------------------------------------------------------
 // Single-account monitor
 // ---------------------------------------------------------------------------
@@ -78,6 +79,11 @@ async function monitorSingleAccount(params) {
         },
         abortSignal,
     });
+    log('>>>>>>>>>>>>>>>>>account:',accountId, 'botOpenId:', lark.botOpenId);
+    if (lark.botOpenId) {
+        const map = loadAccountIdMap(); map[accountId] = lark.botOpenId; saveAccountIdMap(map);
+        log(`Updated ACCOUNT_ID_TO_OPEN_ID[${accountId}] = ${lark.botOpenId}`);
+    }
     // startWS resolves when abortSignal fires — probe result is logged inside startWS.
     log(`feishu[${accountId}]: bot open_id resolved: ${lark.botOpenId ?? 'unknown'}`);
     log(`feishu[${accountId}]: WebSocket client started`);
